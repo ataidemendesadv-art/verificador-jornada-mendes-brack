@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f2744;
+  --color-navy-soft: #1d3a5f;
+  --color-bronze: #a8843f;
+  --color-bronze-soft: #c9ad75;
+  --color-paper: #f6f4ef;
+  --color-line: #e3dfd5;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { background: var(--color-paper); }
+body { color: #1f2937; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+input, select, button { font: inherit; }
+.tnum { font-variant-numeric: tabular-nums; }
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  html, body { background: #fff; font-size: 10.5pt; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-show { display: block !important; }
+  .card { box-shadow: none !important; border-color: #d6d3cb !important; }
+  .card > header { break-after: avoid; }
+  main { padding: 0 0 10mm !important; }
+  .avoid-break { break-inside: avoid; }
+  details > *:not(summary) { display: block !important; }
+  .print-footer { position: fixed; bottom: 0; left: 0; right: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
